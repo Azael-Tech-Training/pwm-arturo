@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  line-height: 1.6;
+}
+
+a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid #21262d;
+  background: #161b22;
+  position: sticky;
+  top: 0;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #e6edf3;
+}
+
+.brand span {
+  color: #58a6ff;
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: calc(100vh - 120px);
+}
+
+.lesson-nav {
+  border-right: 1px solid #21262d;
+  padding: 1.2rem 1rem;
+  position: sticky;
+  top: 53px;
+  align-self: start;
+  max-height: calc(100vh - 53px);
+  overflow-y: auto;
+}
+
+.nav-label {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #8b949e;
+  margin: 0 0 0.5rem;
+}
+
+.lesson-nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lesson-nav li {
+  margin: 0.15rem 0;
+  font-size: 0.9rem;
+}
+
+.lesson-nav li.active a {
+  color: #e6edf3;
+  font-weight: 700;
+}
+
+.lesson-nav li.active::before {
+  content: "▸ ";
+  color: #58a6ff;
+}
+
+.lesson-content {
+  padding: 1.5rem 2.5rem 3rem;
+  max-width: 760px;
+}
+
+.lesson-meta {
+  color: #8b949e;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.lesson-content h1 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.lesson-content h2 {
+  margin-top: 2rem;
+  border-bottom: 1px solid #21262d;
+  padding-bottom: 0.3rem;
+}
+
+.callout {
+  border-left: 4px solid;
+  border-radius: 6px;
+  padding: 0.9rem 1.2rem;
+  margin: 1.4rem 0;
+  background: #161b22;
+}
+
+.callout.info {
+  border-color: #58a6ff;
+}
+
+.site-footer {
+  border-top: 1px solid #21262d;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  color: #8b949e;
+  font-size: 0.85rem;
+}

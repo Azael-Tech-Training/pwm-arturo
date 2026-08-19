@@ -1,0 +1,56 @@
+---
+export interface Props {
+  title: string;
+  lesson?: string;
+}
+const { title, lesson } = Astro.props;
+const lessons = [
+  { id: '0001', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'What is PWM and why cars' },
+  { id: '0002', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'Low-side vs high-side' },
+  { id: '0003', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'Diagnostics: multimeter & scope' },
+  { id: '0004', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'How shorts blow fuses' },
+  { id: '0005', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'ECU control logic' },
+  { id: '0006', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'Low-side switching controls flow' },
+  { id: '0007', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'Time is the variable' },
+  { id: '0008', slug: 'lessons/0001-what-is-pwm-and-why-cars', title: 'PWM fuel pump control' },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">PWM <span>Car Mechanics</span></a>
+      <nav>
+        <a href="/">Lessons</a>
+      </nav>
+    </header>
+
+    <div class="lesson-layout">
+      <aside class="lesson-nav">
+        <p class="nav-label">Lessons</p>
+        <ol>
+          {lessons.map((l) => (
+            <li class:list={l.id === lesson && 'active'}>
+              <a href={`/${l.slug}`}>{l.title}</a>
+            </li>
+          ))}
+        </ol>
+      </aside>
+
+      <main class="lesson-content">
+        <div class="lesson-meta">{lesson ?? 'Index'}</div>
+        <slot />
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>Astro + SSG prototype · static HTML + interactive islands</p>
+    </footer>
+  </body>
+</html>

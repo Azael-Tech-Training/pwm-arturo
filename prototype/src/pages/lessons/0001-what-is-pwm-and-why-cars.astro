@@ -1,0 +1,67 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+import PwmSimulator from '../../components/PwmSimulator.jsx';
+---
+
+<Layout title="PWM & The Evolution of Automotive Control" lesson="0001">
+  <h1>PWM & The Evolution of Automotive Control</h1>
+
+  <p>
+    In modern vehicles, electricity does far more than turn devices simply "on" or "off."
+    It precisely controls the speed of fuel pumps, the cooling rate of radiator fans, and the
+    positioning of fuel injectors. To understand how cars achieve this, we must first look at
+    where they started.
+  </p>
+
+  <h2>The Old Way: Resistor Packs & Dissipated Heat</h2>
+  <p>
+    Before modern computers controlled cars, varying the speed of an electric component (like a
+    cabin blower fan) was done using <strong>series resistors</strong>. If you wanted the blower
+    fan to run at "Low" speed, the switch routed the current through a series of heavy resistors.
+    These resistors restricted current flow, dropping the voltage reaching the fan motor.
+  </p>
+
+  <div class="callout warning">
+    <div class="callout-title">The Critical Efficiency Flaw</div>
+    <p>
+      Resistors control speed by converting unwanted electrical energy into <strong>heat</strong>.
+      If the fan stopped blowing, the resistors would overheat and burn out.
+    </p>
+  </div>
+
+  <h2>The Modern Way: Pulse Width Modulation (PWM)</h2>
+  <p>
+    Modern vehicles use solid-state transistors (typically MOSFETs) to vary power. Instead of a
+    resistive restriction, the transistor acts as an ultra-fast switch, turning the power supply
+    fully <strong>ON</strong> and fully <strong>OFF</strong> thousands of times per second.
+  </p>
+
+  <h3>Interactive simulator (React island, hydrated only here)</h3>
+  <p class="muted">
+    This widget is the <em>only</em> JavaScript on the page. Everything above it is static HTML
+    generated at build time.
+  </p>
+  <PwmSimulator client:load />
+</Layout>
+
+<style>
+  .callout {
+    border-left: 4px solid;
+    border-radius: 6px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.4rem 0;
+    background: #1c2128;
+  }
+  .callout.warning {
+    border-color: #e3b341;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #e3b341;
+  }
+  .muted {
+    color: #8b949e;
+    font-size: 0.9rem;
+  }
+</style>
