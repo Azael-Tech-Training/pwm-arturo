@@ -2,8 +2,20 @@
 
 Label: `wayfinder:research`
 Assignee:
-Status: OPEN
+Status: RESOLVED
 Blocked By: None
+
+## Resolution (2026-08-19)
+
+Deliverable: [`docs/RESEARCH-TOOLING-RENDERING.md`](../../docs/RESEARCH-TOOLING-RENDERING.md) — comparison table, decision matrix, and primary-source citations (verified against current docs on 2026-08-19).
+
+**Winner — build tool: Astro** (static-site framework built on Vite).
+**Winner — rendering model: SSG with selective hydration (islands).**
+**Framework for interactive islands: React.**
+
+Supporting artifacts:
+- Working prototype: [`prototype/`](../../prototype/) (Astro + React islands; builds 4 static pages in ~1.9 s).
+- Decision presentation: [`decision-presentation/slides.md`](../../decision-presentation/slides.md).
 
 ## Question
 

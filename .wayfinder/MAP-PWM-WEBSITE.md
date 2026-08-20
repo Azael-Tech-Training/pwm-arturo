@@ -18,7 +18,7 @@ A `BUILD-PLAN.md` committed to the `pwm-car-mechanics` repo — a build-ready sp
 
 ## Decisions so far
 
-*None yet — frontier open.*
+- **Build tooling & rendering (TICKET-PWM-002, resolved 2026-08-19):** Astro (SSG framework on Vite) as the build tool, **SSG with islands** as the rendering model, **React** for the interactive widget islands. Deliverable: `docs/RESEARCH-TOOLING-RENDERING.md` + prototype in `prototype/` + decision deck in `decision-presentation/`.
 
 ## Frontier Tickets
 
