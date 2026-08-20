@@ -1,0 +1,12 @@
+{
+  "name": "pwm-decision-presentation",
+  "private": true,
+  "scripts": {
+    "build": "marp slides.md -o dist/index.html",
+    "dev": "marp --watch slides.md",
+    "pdf": "marp slides.md -o dist/presentation.pdf"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.0.0"
+  }
+}
