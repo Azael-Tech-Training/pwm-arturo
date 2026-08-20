@@ -1,0 +1,16 @@
+{
+  "name": "pwm-website-prototype",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.0",
+    "astro": "^6.0.5",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  }
+}

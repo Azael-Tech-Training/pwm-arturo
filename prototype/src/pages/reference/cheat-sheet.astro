@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Reference — PWM Basics & Diagnostics Cheat Sheet">
+  <div class="lesson-meta">Reference Document</div>
+  <h1>PWM Basics & Diagnostics Cheat Sheet</h1>
+  <p>A quick-reference for equations, common component frequencies, and diagnostic measurements on modern automotive PWM circuits.</p>
+
+  <h2>Core Equations</h2>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:1.5rem 0;">
+    <div style="background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:10px; padding:1.25rem; text-align:center;">
+      <div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--accent);">D = T_on / T</div>
+      <div style="font-size:0.8rem; color:var(--text-secondary);">Duty Cycle (%)</div>
+    </div>
+    <div style="background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:10px; padding:1.25rem; text-align:center;">
+      <div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--accent);">f = 1 / T</div>
+      <div style="font-size:0.8rem; color:var(--text-secondary);">Frequency (Hz)</div>
+    </div>
+    <div style="background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:10px; padding:1.25rem; text-align:center;">
+      <div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--accent);">V_avg = V_src × D</div>
+      <div style="font-size:0.8rem; color:var(--text-secondary);">Average Voltage (V)</div>
+    </div>
+  </div>
+
+  <h2>Common Automotive PWM Frequencies</h2>
+  <table style="width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem;">
+    <thead>
+      <tr style="background:var(--bg-tertiary); color:var(--text-primary);">
+        <th style="text-align:left; padding:0.75rem 1rem;">Component</th>
+        <th style="text-align:left; padding:0.75rem 1rem;">Typical Frequency</th>
+        <th style="text-align:left; padding:0.75rem 1rem;">Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:0.6rem 1rem; border-bottom:1px solid var(--border-color);">Cabin Blower Fan</td><td style="padding:0.6rem 1rem;">100 Hz – 500 Hz</td><td style="padding:0.6rem 1rem;">Low-Side PWM</td></tr>
+      <tr><td style="padding:0.6rem 1rem; border-bottom:1px solid var(--border-color);">Electronic Fuel Pump</td><td style="padding:0.6rem 1rem;">100 Hz – 20 kHz</td><td style="padding:0.6rem 1rem;">Fuel pump driver module (FPDM)</td></tr>
+      <tr><td style="padding:0.6rem 1rem; border-bottom:1px solid var(--border-color);">EVAP Purge Solenoid</td><td style="padding:0.6rem 1rem;">10 Hz – 30 Hz</td><td style="padding:0.6rem 1rem;">Slow switching</td></tr>
+      <tr><td style="padding:0.6rem 1rem;">Fuel Injectors</td><td style="padding:0.6rem 1rem;">Dynamic (with engine RPM)</td><td style="padding:0.6rem 1rem;">Pulse width dictates fuel volume</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <div class="callout-title">DMM sanity check</div>
+    <p>
+      A multimeter in DC voltage mode reads <em>average</em> voltage. If a 12 V fan
+      circuit reads 6 V, the duty cycle is likely around 50% — that is correct
+      behavior, not a fault. Use an oscilloscope to see the actual waveform.
+    </p>
+  </div>
+</Layout>

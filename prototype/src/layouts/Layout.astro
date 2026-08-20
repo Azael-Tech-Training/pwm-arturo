@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'PWM Car Mechanics — free interactive lessons' } = Astro.props;
+const lessons = [
+  { href: '/lessons/pwm-basics', title: 'PWM Basics & Automotive Control', meta: 'Lesson 0001' },
+  { href: '/lessons/control-strategies', title: 'Low-Side vs High-Side Switching', meta: 'Lesson 0002' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <div class="lesson-container">
+      <header class="site-header">
+        <a class="site-brand" href="/">PWM Car Mechanics</a>
+        <nav class="site-nav">
+          <a href="/">Lessons</a>
+          <a href="/reference/cheat-sheet">Cheat Sheet</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="lesson-footer">
+        <div class="footer-nav">
+          {
+            lessons.map((l) => (
+              <a class="footer-link" href={l.href}>
+                {l.meta} · {l.title}
+              </a>
+            ))
+          }
+        </div>
+        <div class="reminder-box">
+          Built with Astro + React islands — content stays static HTML, widgets hydrate on demand.
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

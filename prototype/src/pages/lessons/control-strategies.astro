@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Quiz from '../../components/Quiz.tsx';
+---
+
+<Layout title="Lesson 0002 — Low-Side vs High-Side Switching">
+  <div class="lesson-meta">Lesson 0002 • Circuit Strategies</div>
+  <h1>Low-Side vs High-Side Switching</h1>
+
+  <p>
+    The ECU does not "slow down" an actuator — it switches it. Where the switching
+    element sits in the circuit changes how the circuit behaves under a fault.
+  </p>
+
+  <h2>Low-Side Switching</h2>
+  <ul>
+    <li>The MOSFET sits between the <strong>load and ground</strong>.</li>
+    <li>Most common in automotive circuits (N-channel MOSFETs are cheap and low-loss).</li>
+    <li>The load is powered whenever the switch closes the path to ground.</li>
+  </ul>
+
+  <h2>High-Side Switching</h2>
+  <ul>
+    <li>The MOSFET sits between the <strong>supply and the load</strong>.</li>
+    <li>Used when the load must stay grounded for safety (e.g., some fuel systems).</li>
+    <li>Often needs a charge pump or driver because the gate must swing above the supply.</li>
+  </ul>
+
+  <div class="callout warning">
+    <div class="callout-title">Why the position matters</div>
+    <p>
+      A short to ground <em>before</em> a high-side switch bypasses the load
+      entirely — current is limited only by wiring resistance, and the fuse blows.
+      A short to ground <em>after</em> a low-side switch keeps the load in series,
+      so the load limits current: the load runs continuously but the fuse survives.
+    </p>
+  </div>
+
+  <Quiz
+    client:load
+    title="Check your understanding"
+    questions={[
+      {
+        question: 'In a low-side circuit, what happens if there is a short to ground after the load (downstream of the switch)?',
+        options: [
+          { text: 'The fuse blows immediately', correct: false },
+          { text: 'The load runs continuously but the fuse holds', correct: true },
+          { text: 'The circuit switches off completely', correct: false },
+          { text: 'Nothing — the short is harmless', correct: false },
+        ],
+        explanation:
+          'The load stays in series with the short, so it limits current. The load runs continuously, but the fuse does not blow.',
+      },
+      {
+        question: 'Why is low-side switching the most common strategy in automotive circuits?',
+        options: [
+          { text: 'N-channel MOSFETs are cheaper and more efficient to drive', correct: true },
+          { text: 'It protects the load from all shorts', correct: false },
+          { text: 'It never needs a driver circuit', correct: false },
+          { text: 'It reduces the number of fuses required', correct: false },
+        ],
+        explanation:
+          'N-channel devices have lower on-resistance and are easier to drive at the ground reference, which keeps cost and losses down.',
+      },
+    ]}
+  />
+
+  <div class="callout tip">
+    <div class="callout-title">This page proves the architecture</div>
+    <p>
+      The prose above is fully static HTML — no JavaScript ships for it. The only
+      JS on this page is the quiz island below it, hydrated on demand. The next
+      lesson can reuse the exact same <code>Quiz</code> component with different
+      questions, and a simulator island can be added the same way the PWM simulator
+      was added on lesson 0001.
+    </p>
+  </div>
+</Layout>

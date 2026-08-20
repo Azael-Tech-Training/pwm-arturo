@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const curriculum = [
+  { href: '/lessons/pwm-basics', num: '0001', title: 'PWM Basics & Automotive Control' },
+  { href: '/lessons/control-strategies', num: '0002', title: 'Low-Side vs High-Side Switching' },
+  { num: '0003', title: 'Diagnostics: Multimeter vs Oscilloscope', todo: true },
+  { num: '0004', title: 'How Shorts Blow Fuses', todo: true },
+  { num: '0005', title: 'ECU Control Logic', todo: true },
+  { num: '0006', title: 'How Low-Side Switching Controls Flow', todo: true },
+  { num: '0007', title: 'Time Is the Variable', todo: true },
+  { num: '0008', title: 'PWM Fuel Pump Control', todo: true },
+];
+---
+
+<Layout title="PWM Car Mechanics — Interactive Lessons">
+  <div class="lesson-meta">Course Index</div>
+  <h1>PWM Car Mechanics</h1>
+  <p>
+    Free interactive lessons on Pulse Width Modulation in automotive electronics:
+    theory, circuit strategies, and diagnostics. Every page below is built from
+    static HTML with small interactive widgets — the <strong>same</strong> content
+    model the full site will use.
+  </p>
+
+  <h2>Curriculum</h2>
+  <div class="widget">
+    {
+      curriculum.map((lesson) => (
+        <div class="lesson-row" style="display:flex; justify-content:space-between; gap:1rem; padding:0.6rem 0; border-bottom:1px solid var(--border-color);">
+          <span>
+            <strong style="color:var(--accent);">Lesson {lesson.num}</strong> · {lesson.title}
+          </span>
+          {
+            lesson.href ? (
+              <a class="footer-link" href={lesson.href}>Open lesson →</a>
+            ) : (
+              <span style="font-size:0.8rem; color:var(--text-muted);">migrated later</span>
+            )
+          }
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">How this prototype works</div>
+    <p>
+      Lessons are <code>.astro</code> pages that render to plain static HTML.
+      The two interactive pieces — the PWM simulator and the quizzes — are React
+      islands that hydrate only where they are mounted. Open a lesson and look at
+      the source: the prose is static, the widgets are islands.
+    </p>
+  </div>
+</Layout>

@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PwmSimulator from '../../components/PwmSimulator.tsx';
+import Quiz from '../../components/Quiz.tsx';
+---
+
+<Layout title="Lesson 0001 — PWM Basics & Automotive Control">
+  <div class="lesson-meta">Lesson 0001 • Foundational Theory</div>
+  <h1>PWM & The Evolution of Automotive Control</h1>
+
+  <p>
+    In modern vehicles, electricity does far more than turn devices simply "on" or
+    "off." It precisely controls the speed of fuel pumps, the cooling rate of
+    radiator fans, and the brightness of instrument clusters. To understand how
+    cars achieve this, we first look at where they started.
+  </p>
+
+  <h2>The Old Way: Resistor Packs & Dissipated Heat</h2>
+  <p>
+    Before modern computers controlled cars, varying the speed of an electric
+    component (like a cabin blower fan) was done using <strong>series resistors</strong>.
+    These resistors restrict current flow, dropping the voltage reaching the motor.
+  </p>
+
+  <div class="callout warning">
+    <div class="callout-title">The Critical Efficiency Flaw</div>
+    <p>
+      Resistors control speed by converting unwanted electrical energy into
+      <strong>heat</strong>. In older cars, resistor packs had to sit inside the
+      ventilation duct so the incoming air could cool them down.
+    </p>
+  </div>
+
+  <h2>The Modern Way: Pulse Width Modulation (PWM)</h2>
+  <p>
+    Modern vehicles use solid-state transistors (typically MOSFETs) inside the
+    Engine Control Unit. Instead of placing a resistive restriction, the
+    transistor acts as an ultra-fast switch, turning the supply fully
+    <strong>ON</strong> and fully <strong>OFF</strong> thousands of times per second.
+    By varying the ratio of "on-time" to "off-time," the ECU controls the
+    <strong>average voltage</strong> received by the actuator without wasting power as heat.
+  </p>
+
+  <h2>Key Parameters of a PWM Signal</h2>
+  <ol>
+    <li><strong>Duty Cycle:</strong> the percentage of time the signal is ON during one cycle.</li>
+    <li><strong>Period (T):</strong> the total time of one complete ON/OFF cycle.</li>
+    <li><strong>Frequency (f):</strong> cycles per second, <code>f = 1 / T</code>, measured in Hz.</li>
+  </ol>
+
+  <PwmSimulator client:load />
+
+  <div class="callout tip">
+    <div class="callout-title">Try it</div>
+    <p>
+      Reduce the Frequency slider to 2–5 Hz and watch the fan pulse and the bulb
+      flicker. In cars, PWM runs between <strong>100 Hz and 20 kHz</strong> — fast
+      enough that switching is invisible and motor inertia smooths the speed.
+    </p>
+  </div>
+
+  <Quiz
+    client:load
+    questions={[
+      {
+        question:
+          "If a vehicle's 12-volt radiator fan is controlled by a PWM signal with a 40% duty cycle, what is the average voltage delivered to the fan?",
+        options: [
+          { text: '2.4 volts', correct: false },
+          { text: '4.8 volts', correct: true },
+          { text: '6.0 volts', correct: false },
+          { text: '9.6 volts', correct: false },
+        ],
+        explanation: 'Average voltage equals source voltage (12 V) times duty cycle (40%): 12 × 0.40 = 4.8 V.',
+      },
+      {
+        question:
+          'Why did manufacturers replace series resistors with PWM control for blowers and fans?',
+        options: [
+          { text: 'To reduce thermal energy and boost electrical efficiency', correct: true },
+          { text: 'To lower manufacturing costs', correct: false },
+          { text: 'To increase maximum output', correct: false },
+          { text: 'To reduce electromagnetic noise', correct: false },
+        ],
+        explanation:
+          'Resistors waste energy as heat. Switching (PWM) avoids that thermal loss and improves efficiency.',
+      },
+    ]}
+  />
+</Layout>
