@@ -10,10 +10,10 @@ Requires Node 22+.
 npm install
 npm run build      # → dist/index.html
 npm run pdf        # → dist/presentation.pdf (needs a Chrome/Chromium for PDF export)
-npm run dev        # live-reload preview (Marp watch)
+npm run dev        # live server → http://localhost:8080/slides.md
 ```
 
-Open `dist/index.html` in a browser to present. The deck is a single version-controlled Markdown file (`slides.md`).
+Open `dist/index.html` in a browser to present (or use `npm run dev` and visit `http://localhost:8080/slides.md`). The deck is a single version-controlled Markdown file (`slides.md`).
 
 ## Story
 

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "marp slides.md -o dist/index.html",
-    "dev": "marp --watch slides.md",
+    "dev": "marp -s .",
     "pdf": "marp slides.md -o dist/presentation.pdf"
   },
   "devDependencies": {
